@@ -1,6 +1,10 @@
+
+require('dotenv').config();
 const express = require("express");
+
+
 const app = express();
-const port = 8081;
+const port = process.env.PORT || 8081;
 const bodyParser = require("body-parser");
 const Produto = require("./models/Produtos");
 
@@ -52,13 +56,9 @@ app.put("/produto/:id", function(req, res){
 });
 
 app.delete("/produto/:id", function(req, res){
-    Produto.destroy({
-        nome: req.body.nome,
-        preco: req.body.preco,
-        descricao: req.body.descricao},
-        {where: {"id": req.params.id,} 
-       }
-).then(function(){
+   Produto.destroy({
+    where: { id: req.params.id }
+}).then(function(){
     res.send("Sucesso ao atualizar produto")
 }).catch(function(erro){
     res.send("Erro ao atualizar produto" + erro)
@@ -66,7 +66,7 @@ app.delete("/produto/:id", function(req, res){
 });
 
 
-app.listen(port, function(){
+app.listen(port,"0.0.0.0", function(){
     console.log(`Servidor disponivel na porta ${port}`);
 });
 
